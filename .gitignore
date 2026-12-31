@@ -1,0 +1,7 @@
+data/raw/
+data/clean/
+outputs/powerbi/fact_transactions.csv
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
