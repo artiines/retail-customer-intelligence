@@ -12,3 +12,6 @@ End-to-end retail analytics project built on **real-world UCI Online Retail tran
 pip install -r requirements.txt
 python run_all.py
 ```
+
+## License
+Code and scripts are released under the [MIT License](LICENSE) © 2027 Artur Sahakyan. The underlying UCI Online Retail dataset remains subject to its original license (CC BY 4.0) and attribution requirements.
