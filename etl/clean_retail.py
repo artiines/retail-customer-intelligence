@@ -81,14 +81,14 @@ def run_etl() -> dict[str, int]:
 
     non_cancelled = df.filter(~pl.col("invoice_no").str.starts_with("C"))
     missing_cust_count = non_cancelled.filter(pl.col("customer_id").is_null()).height
-    invalid_qty_price_count = non_cancelled.filter(
+    with_cust = non_cancelled.filter(pl.col("customer_id").is_not_null())
+    invalid_qty_price_count = with_cust.filter(
         (pl.col("quantity") <= 0) | (pl.col("unit_price") <= 0) | pl.col("invoice_ts").is_null()
     ).height
 
     # Clean valid sales transactions
-    clean_pre_dedup = non_cancelled.filter(
-        pl.col("customer_id").is_not_null()
-        & (pl.col("quantity") > 0)
+    clean_pre_dedup = with_cust.filter(
+        (pl.col("quantity") > 0)
         & (pl.col("unit_price") > 0)
         & pl.col("invoice_ts").is_not_null()
     )
